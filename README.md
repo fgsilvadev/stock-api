@@ -1,0 +1,47 @@
+# Stock API
+
+Stock control REST API with Java and Spring Boot.
+
+## Tech Stack
+
+- Java
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Docker
+
+## Prerequisites
+
+- Java 25 (or the version set in pom.xml)
+- Docker and Docker Compose
+
+## Getting Started
+
+1. Start the database:
+
+   bash
+   docker compose up -d
+
+
+2. Run the application:
+
+   bash
+   ./mvnw spring-boot:run
+
+
+3. Check that the API is running:
+
+   bash
+   curl http://localhost:8080/api/health
+
+
+   Expected response:
+
+   json
+   {"status":"UP"}
+
+
+## Stopping the Database
+
+bash
+docker compose down
