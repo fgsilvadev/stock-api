@@ -19,29 +19,30 @@ Stock control REST API with Java and Spring Boot.
 
 1. Start the database:
 
-   bash
+   ```bash
    docker compose up -d
-
+   ```
 
 2. Run the application:
 
-   bash
+   ```bash
    ./mvnw spring-boot:run
-
+   ```
 
 3. Check that the API is running:
 
-   bash
+   ```bash
    curl http://localhost:8080/api/health
-
+   ```
 
    Expected response:
 
-   json
+   ```json
    {"status":"UP"}
-
+   ```
 
 ## Stopping the Database
 
-bash
+```bash
 docker compose down
+```
