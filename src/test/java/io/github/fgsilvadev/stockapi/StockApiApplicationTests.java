@@ -1,4 +1,4 @@
-package io.github.fgsilvadev.stock_api;
+package io.github.fgsilvadev.stockapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
