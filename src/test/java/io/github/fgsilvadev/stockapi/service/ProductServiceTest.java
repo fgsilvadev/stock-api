@@ -105,4 +105,99 @@ class ProductServiceTest {
                 .isInstanceOf(ProductNotFoundException.class)
                 .hasMessageContaining("99");
     }
+
+    @Test
+    @DisplayName("update changes every field when the new SKU is free")
+    void updateChangesFieldsWhenNewSkuIsFree() {
+        ProductRequest request = new ProductRequest("Mechanical Keyboard", "SKU-010", new BigDecimal("249.90"), 12);
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        when(repository.findBySku("SKU-010")).thenReturn(Optional.empty());
+        ProductResponse response = service.update(1L, request);
+        assertThat(response.name()).isEqualTo("Mechanical Keyboard");
+        assertThat(response.sku()).isEqualTo("SKU-010");
+        assertThat(response.price()).isEqualByComparingTo("249.90");
+        assertThat(keyboard.getQuantity()).isEqualTo(12);
+    }
+
+    @Test
+    @DisplayName("update allows the product to keep its own SKU")
+    void updateAllowsKeepingOwnSku() {
+        ProductRequest request = new ProductRequest("Keyboard v2", "SKU-001", new BigDecimal("199.90"), 10);
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        when(repository.findBySku("SKU-001")).thenReturn(Optional.of(keyboard));
+        ProductResponse response = service.update(1L, request);
+        assertThat(response.name()).isEqualTo("Keyboard v2");
+    }
+
+    @Test
+    @DisplayName("update throws when the SKU belongs to another product")
+    void updateThrowsWhenSkuBelongsToAnotherProduct() {
+        Product mouse = productWithId(2L, "Mouse", "SKU-002", "89.90", 5);
+        ProductRequest request = new ProductRequest("Keyboard", "SKU-002", new BigDecimal("199.90"), 10);
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        when(repository.findBySku("SKU-002")).thenReturn(Optional.of(mouse));
+        assertThatThrownBy(() -> service.update(1L, request))
+                .isInstanceOf(DuplicateSkuException.class);
+    }
+
+    @Test
+    @DisplayName("update throws when the product does not exist")
+    void updateThrowsWhenProductDoesNotExist() {
+        ProductRequest request = new ProductRequest("Keyboard", "SKU-001", new BigDecimal("199.90"), 10);
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> service.update(99L, request))
+                .isInstanceOf(ProductNotFoundException.class);
+        verify(repository, never()).findBySku(any());
+    }
+
+    @Test
+    @DisplayName("delete removes an existing product")
+    void deleteRemovesExistingProduct() {
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        service.delete(1L);
+        verify(repository).delete(keyboard);
+    }
+
+    @Test
+    @DisplayName("delete throws when the product does not exist")
+    void deleteThrowsWhenProductDoesNotExist() {
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> service.delete(99L))
+                .isInstanceOf(ProductNotFoundException.class);
+        verify(repository, never()).delete(any());
+    }
+
+    @Test
+    @DisplayName("adjustStock adds a positive amount")
+    void adjustStockAddsPositiveAmount() {
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        ProductResponse response = service.adjustStock(1L, new StockAdjustmentRequest(5));
+        assertThat(response.quantity()).isEqualTo(15);
+    }
+
+    @Test
+    @DisplayName("adjustStock subtracts a negative amount")
+    void adjustStockSubtractsNegativeAmount() {
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        ProductResponse response = service.adjustStock(1L, new StockAdjustmentRequest(-3));
+        assertThat(response.quantity()).isEqualTo(7);
+    }
+
+    @Test
+    @DisplayName("adjustStock allows the quantity to reach exactly zero")
+    void adjustStockAllowsReachingZero() {
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        ProductResponse response = service.adjustStock(1L, new StockAdjustmentRequest(-10));
+        assertThat(response.quantity()).isZero();
+    }
+
+    @Test
+    @DisplayName("adjustStock throws and keeps the quantity when stock is insufficient")
+    void adjustStockThrowsWhenStockIsInsufficient() {
+        when(repository.findById(1L)).thenReturn(Optional.of(keyboard));
+        assertThatThrownBy(() -> service.adjustStock(1L, new StockAdjustmentRequest(-11)))
+                .isInstanceOf(InsufficientStockException.class)
+                .hasMessageContaining("available 10");
+        assertThat(keyboard.getQuantity()).isEqualTo(10);
+    }
 }
