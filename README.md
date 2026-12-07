@@ -9,6 +9,9 @@ Stock control REST API with Java and Spring Boot.
 - Spring Data JPA
 - PostgreSQL
 - Docker
+- JUnit
+- Mockito
+- AssertJ
 
 ## Prerequisites
 
@@ -67,4 +70,10 @@ Errors follow the [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) Problem Det
 | `400 Bad Request` | Invalid fields or malformed JSON |
 | `404 Not Found` | Product does not exist |
 | `409 Conflict` | Duplicate SKU or insufficient stock |
+
+## Running Tests
+
+```bash
+./mvnw test -Dtest=ProductServiceTest
+```
 
