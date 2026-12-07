@@ -1,4 +1,6 @@
 package io.github.fgsilvadev.stockapi.dto;
 
-public record StockAdjustmentRequest(Integer amount) {
+import jakarta.validation.constraints.NotNull;
+
+public record StockAdjustmentRequest(@NotNull Integer amount) {
 }

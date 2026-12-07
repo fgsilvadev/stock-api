@@ -4,6 +4,7 @@ import io.github.fgsilvadev.stockapi.dto.ProductRequest;
 import io.github.fgsilvadev.stockapi.dto.ProductResponse;
 import io.github.fgsilvadev.stockapi.dto.StockAdjustmentRequest;
 import io.github.fgsilvadev.stockapi.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -32,7 +33,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<ProductResponse> create(@RequestBody ProductRequest request) {
+    public ResponseEntity<ProductResponse> create(@Valid @RequestBody ProductRequest request) {
         ProductResponse created = service.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -52,7 +53,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ProductResponse update(@PathVariable Long id, @RequestBody ProductRequest request) {
+    public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
         return service.update(id, request);
     }
 
@@ -63,7 +64,7 @@ public class ProductController {
     }
 
     @PatchMapping("/{id}/stock")
-    public ProductResponse adjustStock(@PathVariable Long id, @RequestBody StockAdjustmentRequest request) {
+    public ProductResponse adjustStock(@PathVariable Long id, @Valid @RequestBody StockAdjustmentRequest request) {
         return service.adjustStock(id, request);
     }
 }
