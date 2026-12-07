@@ -8,8 +8,8 @@ import io.github.fgsilvadev.stockapi.exception.DuplicateSkuException;
 import io.github.fgsilvadev.stockapi.exception.InsufficientStockException;
 import io.github.fgsilvadev.stockapi.exception.ProductNotFoundException;
 import io.github.fgsilvadev.stockapi.repository.ProductRepository;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -33,7 +33,8 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public List<ProductResponse> findAll() {
-        return repository.findAll().stream()
+        return repository
+                .findAll().stream()
                 .map(ProductResponse::from)
                 .toList();
     }
