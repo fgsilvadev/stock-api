@@ -35,7 +35,7 @@ Stock control REST API with Java and Spring Boot.
 3. Check that the API is running:
 
    ```bash
-   curl http://localhost:8080/api/health
+   curl -w "\n" http://localhost:8080/api/health
    ```
 
    Expected response:
@@ -44,10 +44,27 @@ Stock control REST API with Java and Spring Boot.
    {"status":"UP"}
    ```
 
-## Stopping the Database
+4. Run the tests (the database from step 1 must be running)
 
 ```bash
-docker compose down
+./mvnw test
+```
+
+## Managing the Database
+
+| Command | What it does |
+|---|---|
+| docker compose up -d | Start the database in the background |
+| docker compose ps | Show the container status |
+| docker compose logs -f postgres | Follow the database logs |
+| docker compose stop | Stop the database and keep the data |
+| docker compose down | Remove the container and keep the data |
+| docker compose down -v | Remove the container *and delete all data* |
+
+Open a psql session:
+
+```bash
+docker compose exec postgres psql -U stock -d stockdb
 ```
 
 ## API Endpoints
@@ -70,10 +87,3 @@ Errors follow the [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) Problem Det
 | `400 Bad Request` | Invalid fields or malformed JSON |
 | `404 Not Found` | Product does not exist |
 | `409 Conflict` | Duplicate SKU or insufficient stock |
-
-## Running Tests
-
-```bash
-./mvnw test -Dtest=ProductServiceTest
-```
-
