@@ -61,12 +61,6 @@ Stock control REST API with Java and Spring Boot.
 | docker compose down | Remove the container and keep the data |
 | docker compose down -v | Remove the container *and delete all data* |
 
-Open a psql session:
-
-```bash
-docker compose exec postgres psql -U stock -d stockdb
-```
-
 ## API Endpoints
 
 | Method | Endpoint | Description |
