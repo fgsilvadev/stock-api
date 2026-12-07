@@ -46,9 +46,9 @@ Stock control REST API with Java and Spring Boot.
 
 4. Run the tests (the database from step 1 must be running)
 
-```bash
-./mvnw test
-```
+   ```bash
+   ./mvnw test
+   ```
 
 ## Managing the Database
 
