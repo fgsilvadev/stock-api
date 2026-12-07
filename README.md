@@ -46,3 +46,15 @@ Stock control REST API with Java and Spring Boot.
 ```bash
 docker compose down
 ```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/products` | Create a product |
+| `GET` | `/api/products` | List all products |
+| `GET` | `/api/products/{id}` | Get a product by id |
+| `PUT` | `/api/products/{id}` | Update a product |
+| `DELETE` | `/api/products/{id}` | Delete a product |
+| `PATCH` | `/api/products/{id}/stock` | Adjust stock (positive adds, negative removes) |
+
