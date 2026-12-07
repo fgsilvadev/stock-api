@@ -58,3 +58,13 @@ docker compose down
 | `DELETE` | `/api/products/{id}` | Delete a product |
 | `PATCH` | `/api/products/{id}/stock` | Adjust stock (positive adds, negative removes) |
 
+## Error Responses
+
+Errors follow the [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) Problem Details format.
+
+| Status | When |
+|---|---|
+| `400 Bad Request` | Invalid fields or malformed JSON |
+| `404 Not Found` | Product does not exist |
+| `409 Conflict` | Duplicate SKU or insufficient stock |
+
